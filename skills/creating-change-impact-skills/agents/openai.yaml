@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creating Change Impact Skills"
+  short_description: "Create a project's own change impact skill"
+  default_prompt: "Use $creating-change-impact-skills to create this project's change impact skill."

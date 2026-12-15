@@ -1,11 +1,14 @@
 {
   "name": "meta-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills that create project-specific skills.",
   "author": {
     "name": "Matthew Boston",
     "url": "https://matthewboston.com"
   },
-  "keywords": ["skills", "meta-skills", "verification"],
-  "skills": ["./skills/creating-feature-verification-skills"]
+  "keywords": ["skills", "meta-skills", "verification", "change-impact"],
+  "skills": [
+    "./skills/creating-change-impact-skills",
+    "./skills/creating-feature-verification-skills"
+  ]
 }
