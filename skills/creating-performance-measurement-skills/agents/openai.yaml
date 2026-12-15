@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creating Performance Measurement Skills"
+  short_description: "Create a project's own performance measurement skill"
+  default_prompt: "Use $creating-performance-measurement-skills to create this project's performance measurement skill."
