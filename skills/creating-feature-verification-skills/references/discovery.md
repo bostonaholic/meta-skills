@@ -13,8 +13,8 @@ Placeholders in square brackets stand for whatever this project uses.
 
 The order says what to try first, never what to believe. Any source can be
 stale, and several can agree and all be wrong. Only a proven result counts.
-When a source a reader would trust is wrong, say so in the generated skill's
-Gotchas.
+When a source a reader would trust is wrong, say so in the Gotchas of the
+generated skill it affects.
 
 ## Facts to find
 
@@ -22,8 +22,14 @@ Gotchas.
 
 Which of these the project has, and which a feature can change: browser UI,
 HTTP API, CLI, library API, background jobs, scheduled jobs, email, real-time
-channels, mobile or desktop app. Each surface in the generated skill gets its
-own way in.
+channels, mobile or desktop app. Each surface gets its own way in, in the skill
+that owns it:
+
+- UI skill: anything a person looks at, so browser, mobile, and desktop
+  screens.
+- Headless skill: everything else, and the API or data behind a screen.
+- A test suite that drives a browser by itself is a check, so it goes in the
+  headless skill.
 
 ### Setup
 
@@ -63,16 +69,13 @@ gates on, each that the project configures:
   fixed wait.
 - The stop: which process to end. A recorded PID can be a wrapper whose
   children keep running. Wait on the port being free, not a fixed time.
-- Dev data: the `[seed command]`, whether it can rerun on existing data, and
-  a dev login or token source. Never a real account.
+- Dev data: the `[seed command]`, whether it can rerun on existing data, the
+  `[reset command]` that returns used data to its seeded state, and a dev
+  login or token source. Never a real account.
 - Outside services the app or its seed contacts when run.
 
-### Drive each surface
+### Drive each headless surface
 
-- Browser UI: the entry URL, the sign-in steps, the routes of the key flows,
-  and the signal that a page has finished rendering. Record the kind of tool
-  that drove it and the actions it needs, not the tool's name. Also record a
-  way to read page state without a browser, when one exists.
 - HTTP API: one complete request with its auth, and the response that shows
   success.
 - CLI or library: one invocation that exercises real behavior, and its
@@ -80,7 +83,23 @@ gates on, each that the project configures:
 - Background and scheduled jobs: how to enqueue one, run it now, and see its
   result.
 - Email and real-time channels: where a sent message or pushed update shows.
-- Where errors show: the log file, the server output, the browser console.
+- Page state: a way to read it without a browser, when one exists.
+- Where errors show: the log file, the server output.
+
+### Drive the UI
+
+- The entry URL, or how to open the app's first screen.
+- The sign-in steps, and what the screen shows once signed in.
+- The route and actions of each key flow, and what the screen shows when it
+  worked.
+- The signal that a screen has finished rendering. Never a fixed wait.
+- The kind of tool that drove it and the actions it needs, not the tool's
+  name.
+- The window sizes and themes the project's own styles treat differently.
+- Where errors show on the client: the console, failed requests, an error
+  screen. Record errors an unchanged tree already shows.
+- Anything the UI needs that the headless skill's start does not serve, such
+  as a separate asset build.
 
 ### Domain
 
@@ -94,13 +113,19 @@ Anything that cost this session a failed attempt: a command that needs a flag,
 a service that must start first, a check that is flaky or slow, a port that
 collides, a cache that must be cleared.
 
+A fault the app already has goes here too, with the date seen, in the skill
+whose surface shows it.
+
 ## Proving a fact
 
 - A check is proven when it ran and its exit code and run time are recorded.
   A failing check on an unchanged tree is proven as a known failure.
 - A start command is proven when the ready signal was seen.
 - A way into a surface is proven when one real flow reached an observed
-  result: a rendered page read, a response body, command output.
+  result: a rendered screen read, a response body, command output. A response
+  body does not prove a UI flow.
 - A stop is proven when the port is free and no child process is left.
 - A statement is proven when this session observed it. A statement copied
   from a doc or read from the code is a candidate.
+- A call to an outside service is the exception: never make it to prove it.
+  Write it down with the file that makes it.
