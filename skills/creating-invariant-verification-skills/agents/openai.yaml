@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creating Invariant Verification Skills"
+  short_description: "Create a project's own invariant verification skill"
+  default_prompt: "Use $creating-invariant-verification-skills to create this project's invariant verification skill."
