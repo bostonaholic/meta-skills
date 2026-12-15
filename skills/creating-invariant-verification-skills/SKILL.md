@@ -32,7 +32,10 @@ a change. Its reader has never used the verification tool.
 - **No secret values.** Name the environment variable or file that holds one.
 - **Nothing reaches an outside service,** package sources aside. Read what a
   command or the checked code does before running it, and fake or block each
-  such call.
+  such call. Reading can miss one, so run the project's code with no real
+  credentials: only the environment variables it needs, with made-up values
+  for secrets, and no credential files. Block the network too when this
+  machine can.
 - **Leave the checkout as found.** Make every planted break in a separate copy
   of the project, with its own build output and caches. A shared one can run
   the other copy's code and pass. In the project itself, write only the skill
