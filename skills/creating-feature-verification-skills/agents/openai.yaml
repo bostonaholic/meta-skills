@@ -1,4 +1,4 @@
 interface:
   display_name: "Creating Feature Verification Skills"
-  short_description: "Create a project's own feature verification skill"
-  default_prompt: "Use $creating-feature-verification-skills to create this project's feature verification skill."
+  short_description: "Create a project's headless and UI verification skills"
+  default_prompt: "Use $creating-feature-verification-skills to create this project's headless and UI feature verification skills."

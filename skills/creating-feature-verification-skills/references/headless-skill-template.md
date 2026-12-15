@@ -1,9 +1,11 @@
-# Generated skill template
+# Headless skill template
 
-Write the generated skill to `<project skills>/verifying-features/SKILL.md`.
+Write it to `<project skills>/verifying-features-headless/SKILL.md`. The first
+list also applies to the [UI template](ui-skill-template.md).
 
 - The section order is exact. The content is a default to adapt.
 - Drop a section the project has no use for: a library has no "Run the app".
+  Drop every mention of the UI skill when the project has no UI.
 - Keep the body at most 100 lines, counted from the title line to the last
   line, blank lines included. Write list items and command blocks, not
   paragraphs.
@@ -11,6 +13,8 @@ Write the generated skill to `<project skills>/verifying-features/SKILL.md`.
   signal, stop, dev login, the main surface's way in, and the gotchas. A
   surface or recipe only some changes need goes in `references/<topic>.md`,
   one file per surface or topic, linked from the line it supports.
+- Meet the line cap by moving lines there, never by dropping a proven fact.
+  Outside calls stay in the body.
 - A command that writes a log or PID file names a path the project ignores
   and its setup does not clear.
 - Replace every `[placeholder]` with the project's proven value. No
@@ -27,16 +31,18 @@ Write the generated skill to `<project skills>/verifying-features/SKILL.md`.
 
 ````markdown
 ---
-name: verifying-features
-description: Verifies a finished feature in [project] by running its checks, then driving the changed behavior in the running [app kind]. Use when the user says "verify the feature", or before claiming a change in this project works.
+name: verifying-features-headless
+description: Verifies a finished feature in [project] with commands alone, by running its checks, then driving the changed behavior through [headless surfaces]. Use when the user says "verify the feature", or before claiming a change in this project works. Not for screens; use verifying-features-in-ui.
 ---
 
-# Verifying features in [project]
+# Verifying features headless in [project]
 
 ## Rules
 
 - No "works" claim without output observed in this session.
 - Verify the changed behavior itself, not only that the app starts.
+- When the change alters a screen, also follow
+  [verifying-features-in-ui](../verifying-features-in-ui/SKILL.md).
 - Stop every process you started, by PID.
 - Report a failure listed under "Known failures" as known, not as new.
 
@@ -66,7 +72,8 @@ description: Verifies a finished feature in [project] by running its checks, the
   [untracked files and where each comes from].
 - Start: `[start command]`. Ready when [ready signal].
 - Address: [URL or port]. When the port is taken: [how to pick another].
-- Dev data: `[seed command]`. Dev login: [where the dev login comes from].
+- Dev data: `[seed command]`. Reset: `[reset command]`. Dev login: [where the
+  dev login comes from].
 - Stop: [how], then [what to clean up].
 - Outside calls: `[command]` contacts [service]; [the form that makes none].
   Or none.
@@ -75,16 +82,17 @@ description: Verifies a finished feature in [project] by running its checks, the
 
 - [Surface]: [the way in, as steps or one complete command].
 - Key flows to recheck after any change: [flow, with its route or command].
-- Errors show in [log path, server output, console].
+- Errors show in [log path, server output].
 
 ## Gotchas
 
 - [What fails, and what to do instead.]
+- Already broken in the app, seen [date]: [fault]. Or none.
 
 ## Report
 
 - One line per changed behavior: PASS or FAIL, then the evidence (the command
-  and its output line, the response, or what the page showed).
+  and its output line, or the response).
 - Each check run, with its result.
 - Anything not verified, with the reason.
 
