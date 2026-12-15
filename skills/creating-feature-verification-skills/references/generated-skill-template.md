@@ -11,6 +11,11 @@ Write the generated skill to `<project skills>/verifying-features/SKILL.md`.
   signal, stop, dev login, the main surface's way in, and the gotchas. A
   surface or recipe only some changes need goes in `references/<topic>.md`,
   one file per surface or topic, linked from the line it supports.
+- Each mapped feature gets `references/features/<feature>.md`, at most 5 files,
+  linked from the body. The body says which feature each file covers and
+  nothing more about it.
+- A surface that needs state carried between commands, such as a sign-in, may
+  get one script in `scripts/`. Show its commands in the body.
 - A command that writes a log or PID file names a path the project ignores
   and its setup does not clear.
 - Replace every `[placeholder]` with the project's proven value. No
@@ -42,7 +47,10 @@ description: Verifies a finished feature in [project] by running its checks, the
 
 ## Checks
 
-- Fastest first. Run times are from one idle machine.
+- Before the first one, once per checkout: `[setup command]`. A fresh checkout
+  also needs [untracked files and toolchain versions, and where each comes
+  from].
+- Fastest first. Run times are from one machine, [idle or its load].
 - Run the single-test form for the area you changed, then the checks CI gates
   on.
 
@@ -62,8 +70,6 @@ description: Verifies a finished feature in [project] by running its checks, the
 
 ## Run the app
 
-- Setup, once per checkout: `[setup command]`. A fresh checkout also needs
-  [untracked files and where each comes from].
 - Start: `[start command]`. Ready when [ready signal].
 - Address: [URL or port]. When the port is taken: [how to pick another].
 - Dev data: `[seed command]`. Dev login: [where the dev login comes from].
@@ -74,7 +80,10 @@ description: Verifies a finished feature in [project] by running its checks, the
 ## Drive the feature
 
 - [Surface]: [the way in, as steps or one complete command].
-- Key flows to recheck after any change: [flow, with its route or command].
+- Changed a feature below? Read its file and drive every way in that the
+  change can reach:
+  - [Feature]: [features/[feature].md](references/features/[feature].md)
+- Features with no file yet: [names].
 - Errors show in [log path, server output, console].
 
 ## Gotchas
@@ -92,4 +101,36 @@ description: Verifies a finished feature in [project] by running its checks, the
 
 - When a command here fails because the project changed, fix this file in the
   same change.
+- When a change adds, moves, or removes a way into a feature, fix that
+  feature's file in the same change.
+- Last checked in full at commit [full commit hash], on [date].
+````
+
+## Feature file template
+
+Keep it under about 40 lines. Write it from the user's side: no source paths
+except the one that shows where a way in is defined.
+
+````markdown
+# [Feature]
+
+[What it does for the user, one sentence.]
+
+- Needs: [data, role, or setting, and the command that provides it].
+
+## Ways in
+
+| Way in | Drive it | It worked when |
+| --- | --- | --- |
+| [link, shortcut, address, command, or API call] | [steps or one complete command] | [end state a user sees, or a stored value and how to read it] |
+
+## Other states
+
+- [Signed out, empty, not allowed, invalid]: [what the user sees].
+
+## Gotchas
+
+- [What wastes or spoils a check of this feature.]
+- Looks like a fault in the app, seen [date]: [what it does]. Only when there
+  is one.
 ````

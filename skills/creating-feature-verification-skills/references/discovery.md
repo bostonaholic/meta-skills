@@ -60,11 +60,12 @@ gates on, each that the project configures:
   as one process and still serves every surface. The others go in a
   reference file.
 - The ready signal: a log line, a health route, or a port answering. Never a
-  fixed wait.
+  fixed wait. When one command starts several processes, wait for each of them.
 - The stop: which process to end. A recorded PID can be a wrapper whose
   children keep running. Wait on the port being free, not a fixed time.
-- Dev data: the `[seed command]`, whether it can rerun on existing data, and
-  a dev login or token source. Never a real account.
+- Dev data: the `[seed command]`, whether it can rerun after the features have
+  been driven and left their own data behind, and a dev login or token source.
+  Never a real account.
 - Outside services the app or its seed contacts when run.
 
 ### Drive each surface
@@ -72,7 +73,9 @@ gates on, each that the project configures:
 - Browser UI: the entry URL, the sign-in steps, the routes of the key flows,
   and the signal that a page has finished rendering. Record the kind of tool
   that drove it and the actions it needs, not the tool's name. Also record a
-  way to read page state without a browser, when one exists.
+  way to read page state without a browser, when one exists. When a way in
+  fails in the browser and works without it, try it again with the browser
+  tool's default options before calling it a fault in the app.
 - HTTP API: one complete request with its auth, and the response that shows
   success.
 - CLI or library: one invocation that exercises real behavior, and its
@@ -82,9 +85,25 @@ gates on, each that the project configures:
 - Email and real-time channels: where a sent message or pushed update shows.
 - Where errors show: the log file, the server output, the browser console.
 
+### Features
+
+- Every feature a user can name, from the routes, menus, commands, and docs.
+  Write down the whole list.
+- The ones to map, at most 5: those a person would check by hand after any
+  change, and those with more than one way in.
+- For each mapped feature, every way a user reaches it: a link, a button, a
+  keyboard shortcut, a direct address, a command, an API call, a message that
+  links to it. Plain HTTP requests to the app's own pages count when it has no
+  public API. Search the code for each one. Proof through one way in says
+  nothing about the others.
+- For each way in: the steps that drive it, and the end state that shows the
+  feature worked. An end state is something a user sees or a stored value read
+  back, not a success message alone.
+- The states where it behaves differently: signed out, empty, not allowed,
+  invalid input.
+
 ### Domain
 
-- The key flows: the few a person would check by hand after any change.
 - Project terms a newcomer would misread, each in one line.
 - Data that must exist before a flow works.
 
@@ -101,6 +120,8 @@ collides, a cache that must be cleared.
 - A start command is proven when the ready signal was seen.
 - A way into a surface is proven when one real flow reached an observed
   result: a rendered page read, a response body, command output.
+- A way into a feature is proven when this session drove it and read the end
+  state. One that was read in the code and not driven is `[not run]`.
 - A stop is proven when the port is free and no child process is left.
 - A statement is proven when this session observed it. A statement copied
   from a doc or read from the code is a candidate.
