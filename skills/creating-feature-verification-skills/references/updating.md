@@ -9,8 +9,10 @@ person wrote. Its body keeps the line limit from the
 [generated skill template](generated-skill-template.md): when it is full, move
 detail to a reference file.
 
-Before the first command, read the setup, seed, and check scripts for calls to
-outside services, and use forms that make none. Copy the development data
+Before the first command, read every command the skill lists, the setup, seed,
+and check scripts, and the code behind each mapped way in, for calls to outside
+services. A skill that lists a command does not make it safe to run. The main
+file's rule on outside services applies to each one. Copy the development data
 somewhere safe, and put it back at the end.
 
 ## Steps
@@ -47,8 +49,9 @@ somewhere safe, and put it back at the end.
    full, replace a file only when the user agrees. List the rest under
    "Features with no file yet".
 7. **Record the commit** that was checked, and the date, only when steps 2 to 4
-   covered everything. A way in that cannot be driven outside production, and
-   is marked `[not run]` with that reason, counts as covered. Otherwise leave
+   covered everything. A way in that cannot be driven outside production, or
+   without reaching an outside service, and is marked `[not run]` with that
+   reason, counts as covered. Otherwise leave
    the old one and say what was skipped.
 
 Then go on with step 6 of the main procedure. In step 7, one tester round is

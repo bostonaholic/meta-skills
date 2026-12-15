@@ -29,6 +29,12 @@ project is checked, started, driven, and stopped.
   blame its own change.
 - **No secret values.** Name the environment variable or file that holds one.
   This covers a dev password committed to the project.
+- **Nothing reaches an outside service,** package sources aside. Before running
+  a command or driving a way into a feature, read what it does. When it would
+  send a message, take a payment, or call or write to a service outside this
+  machine, use a form that stays local, such as a fake or a test mode with no
+  network. With no such form, mark it `[not run]` with that reason. This holds
+  for commands an existing skill already lists.
 - **Leave the checkout as found.** Write only the skill directory. No commits.
   Scratch files (logs, PID files, the candidate list) go in a directory the
   project ignores and its setup does not clear, or outside the project.
